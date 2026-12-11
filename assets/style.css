@@ -452,3 +452,11 @@ figcaption b{color:var(--acc-ink)}
 .api-core b{font-size:16px}.api-core span{font-size:11.5px;opacity:.75}
 .api-core em{font-style:normal;font:700 12px var(--d);background:var(--acc);color:#fff;border-radius:6px;padding:2px 8px;justify-self:center;margin-top:4px}
 @media(max-width:640px){.api{grid-template-columns:1fr}.api-mid{background:none}}
+@media print{
+  @page{size:A4;margin:10mm 12mm}
+  .sheetA4{font-size:8.6pt;line-height:1.45}
+  .rs{margin-top:9px}.rs h2{font-size:10pt;margin-bottom:5px;padding-bottom:3px}
+  .rs p{margin:0 0 3px}.ri{margin:4px 0 1px}.rj{margin:7px 0 2px}
+  .rh h1{font-size:28pt}.rh .t{font-size:13pt}.rphoto{width:24mm;height:30mm}
+  .rj h3{font-size:11pt}
+}

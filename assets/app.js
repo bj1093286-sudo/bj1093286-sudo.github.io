@@ -91,7 +91,7 @@ const MOCK = {
     ["대체 사은품", "원하는 사은품이 없다면<br>같은 가치로 바꿔 드려요", "사은품 품절 시 동일 금액 대체 · 환수 조건 안내"],
     ["이번 달 프로모션", "인터넷+TV 결합<br>설치 당일 혜택", "지역별 설치 가능 여부를 바로 조회합니다"]]
     .map(([b, h, p]) => `<div class="phone"><div class="lp-h"><small>${b}</small><h5>${h}</h5><p>정책 문구와 같은 기준으로 관리</p></div><div class="lp-b"><div>${p}</div><div>설치 가능 지역 확인 · V-World</div><div class="cta">상담 신청하기</div></div></div>`).join("")}</div>`,
-  crm: () => frame("partner-crm.miso.internal/leads", `<div class="app">${side("Partner CRM", ["리드", "활동", "계약", "정산", "통계", "설정"], 0)}
+  crm: () => frame("partner-crm.app/leads", `<div class="app">${side("Partner CRM", ["리드", "활동", "계약", "정산", "통계", "설정"], 0)}
     <div class="main"><div class="tabs"><span class="on">전체 리드</span><span>오늘 유입</span><span>미시도</span><span>계약 대기</span></div>
     <table class="mt"><tr><th>유입 토큰</th><th>파트너</th><th>지역</th><th>단계</th><th>최근 활동</th></tr>
     ${[["t_7Kx2", "파트너 A", "서울 강서", "계약", "SMS 발송 · 10:41"], ["t_Q9m4", "파트너 C", "경기 수원", "상담", "통화 3분 12초 · 10:18"], ["t_b3Lp", "에이전트 07", "인천 부평", "리드", "랜딩 유입 · 09:55"], ["t_Zr81", "파트너 B", "서울 송파", "정산", "정산 확정 · 어제"]]
@@ -167,7 +167,7 @@ Object.assign(MOCK, {
 
 <span class="tw">●</span> 전환율 14.2%(-3.1%p). 리드 구성 -1.7p, 당일 미시도 -1.0p,
   상담원 편차 -0.4p. 리포트 초안을 #conversion-report에 올릴까요?</div></div>`,
-  crm: () => frame("partner-crm.miso.internal/pipeline", `<div class="kb-top"><b>Partner CRM</b>${["리드", "활동", "계약", "정산", "통계", "설정"].map((t, i) => `<span class="${i ? "" : "on"}">${t}</span>`).join("")}<input value="🔍 전화·토큰·파트너 검색" readonly></div>
+  crm: () => frame("partner-crm.app/pipeline", `<div class="kb-top"><b>Partner CRM</b>${["리드", "활동", "계약", "정산", "통계", "설정"].map((t, i) => `<span class="${i ? "" : "on"}">${t}</span>`).join("")}<input value="🔍 전화·토큰·파트너 검색" readonly></div>
     <div class="kb">${[["리드", "#94a3b8", [["t_b3Lp", "에이전트 07", "인천 부평", "랜딩 유입 · 09:55"], ["t_M2qa", "파트너 A", "서울 마포", "SMS 열람 · 09:31"]]],
       ["상담", "#f59e0b", [["t_Q9m4", "파트너 C", "경기 수원", "통화 3분 12초 · 10:18"]]],
       ["계약", "#3b82f6", [["t_7Kx2", "파트너 A", "서울 강서", "SMS 발송 · 10:41"], ["t_Hp0e", "파트너 B", "부산 해운대", "서류 확인 · 어제"]]],
