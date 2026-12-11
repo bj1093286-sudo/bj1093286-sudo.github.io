@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<title>박성주 · 이력서</title>
+<meta name="claude:search" content="A4 두 장 분량의 한국어 이력서 페이지. 요약, 기술, 경력, 프로젝트, 강의 이력이 인쇄하기 좋은 흰 종이 레이아웃으로 정리되어 있습니다. 이력서, CV와 같습니다.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2315171a%22/%3E%3Ctext x=%2230%22 y=%2246%22 font-family=%22Arial%22 font-weight=%22800%22 font-size=%2238%22 fill=%22%23fff%22 text-anchor=%22middle%22%3EP%3C/text%3E%3Ccircle cx=%2250%22 cy=%2248%22 r=%227%22 fill=%22%232f5bff%22/%3E%3C/svg%3E">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-page="resume" class="resume">
+<header class="nav" id="nav"></header>
+<div class="rbar"><a class="btn" href="index.html">← 포트폴리오</a><span class="btn solid" style="cursor:default">PDF 저장: Ctrl/⌘ + P → ‘PDF로 저장’</span></div>
+
+<div class="sheetA4">
+  <div class="rh"><div style="display:flex;align-items:flex-end;gap:16px"><img class="rphoto" src="assets/img/profile.jpg" alt="박성주 프로필 사진" width="600" height="780"><h1>박성주</h1></div><div class="t">AX Engineer (FDE) · Problem Solver</div></div>
+  <p class="rc">010-4250-4425 | <a href="mailto:bj1093286@gmail.com">bj1093286@gmail.com</a> | 서울 | <a href="https://www.linkedin.com/in/%EC%84%B1%EC%A3%BC-%EB%B0%95-108885331">linkedin.com/in/성주-박-108885331</a> | <a href="https://www.notion.so/Park-Seongjoo-261eb768d93780e3a847ff74a3bf9296">notion.so/Park-Seongjoo</a></p>
+
+  <div class="rs"><h2>SUMMARY</h2>
+  <p>비개발자 조직에서 데이터 엔지니어링과 AI 시스템 배포를 단독 수행하는 AX 엔지니어입니다. 전담 개발자 없이 음성 녹취·상담원 인사·HubSpot·백메가 4개 이기종 소스를 통합한 데이터 파이프라인을 구축해 MCP 서버로 배포했고, 당일 통화 AI QA 전수 판정 시스템과 인하우스 랜딩·QA 대시보드·파트너 영업 CRM을 직접 개발해 현장 운영에 정착시켰습니다. 모호한 비즈니스 요청을 정량 지표로 구조화하고 프로토타입 검증부터 프로덕션 통합·운영 가이드 확산까지 한 사이클을 완결합니다.</p></div>
+
+  <div class="rs"><h2>TECHNICAL SKILLS</h2><div class="rk">
+    <b>AI · LLM</b><span>Claude Code, MCP 서버 구축·배포, LLM API, Multi-Agent, Agent Eval, Whisper, pyannote, Prompt 설계</span>
+    <b>개발</b><span>Python, SQL, Flask, Streamlit, React, Next.js, Cloudflare Pages, Vercel, Tkinter, PyInstaller</span>
+    <b>자동화</b><span>GitHub Actions, Google Apps Script, Slack API, HubSpot API, Selenium, Excel VBA</span>
+    <b>데이터</b><span>BigQuery, PostgreSQL, MySQL, Pandas, Redash, Superset, 다중 소스 정규화·조인 키 설계</span>
+    <b>분석 · ML</b><span>TF-IDF + LR, Random Forest, GBM, K-Means, PCA, Z-Score, CRI, Erlang-C, 퍼널, A/B, SLA, QA</span></div></div>
+
+  <div class="rs"><h2>WORK EXPERIENCE</h2>
+    <div class="rj"><h3>미소 (Miso)<small>Sales Operations Manager (팀 내 데이터·개발 전담)</small></h3><span>2026.10 — 현재 · 서울</span></div>
+    <p class="rsm">통신·홈서비스 커머스 판매 조직에서 운영 데이터·품질·정산 파이프라인을 직접 만들고 운영합니다.</p>
+    <div class="ri">4소스 통합 데이터 파이프라인 구축 &amp; MCP 서버 배포</div>
+    <p>음성 녹취 파일·상담원 입퇴사·근속 데이터·HubSpot 딜·백메가 정산 등 4개 이기종 데이터를 수집·정규화하고 상담원·기간·리드 조인 키를 설계해 단일 콜로그 DB로 적재. 파이프라인을 MCP 서버로 패키징·배포해 Claude/LLM이 사내 콜로그·QA·정산 데이터를 도구 호출로 직접 조회·집계·진단.</p>
+    <div class="ri">음성 녹취 AI QA 전수 판정 시스템 &amp; miso-qa-dashboard</div>
+    <p>whisper-large-v3-turbo 전사 + pyannote-3.1 화자분리 + Multi-Agent 후처리로 당일 3분 이상 통화를 전수 판정(필수 안내 누락·반론 대응·펜딩 사유). React 대시보드를 직접 개발해 Cloudflare Pages·Vercel에 배포, 리뷰어 전수 청취를 표본 검수·코칭 우선순위로 전환.</p>
+    <div class="ri">파트너 영업 CRM 백오피스 · 내·외부 API 연동 개발</div>
+    <p>Flask + PostgreSQL(CRM 쓰기 DB) + MySQL 읽기전용(상품 DB) 멀티 DB 구조를 단독 설계·개발·배포·운영 — 6개 탭(리드·활동·계약·정산·통계·설정) 전 기능과 activity_log 기반 영업 활동 전 이력 추적. 수신자별 고유 토큰(전화·지역·파트너명 인코딩)을 랜딩 URL에 삽입해 유입을 역추적하고 NHN Cloud SMS·V-World·Slack 실시간 알림봇을 연동, OpenAI API 도메인 챗봇을 내장해 정책·프로세스·조회 방법을 시스템 프롬프트로 구조화하고 멀티턴 히스토리 슬라이딩 윈도우로 토큰 비용을 줄임.</p>
+    <div class="ri">인하우스 랜딩 3종 개발·배포</div>
+    <p>120% 차액보상·대체 사은품·프로모션 3개 오퍼 랜딩을 외주 없이 React/Next.js로 개발해 Cloudflare Pages·Vercel에 직접 배포. 섹션 구조·반응형·CTA를 오퍼별로 최적화하고 정책 문구와 랜딩 문구를 같은 기준으로 관리.</p>
+    <div class="ri">정산 리드타임 · 이상거래 운영 자동화</div>
+    <p>HubSpot API·Apps Script·SQL로 상담신청→개통→정산 3단계 리드타임을 자동 집계(최근 3개월 평균 18.7일 · 개통 11.0일 · 정산 7.7일)해 정산 지연 구간을 가시화. 이상거래 일일 탐지(등록→접수 10분 미만·접수 취소·재접수 패턴)는 GitHub Actions·Sheets·Slack으로 별도 무인 실행.</p>
+    <div class="ri">자연어 운영 진단 봇 &amp; 지표 표준화</div>
+    <p>conversion-bot이 “어제 전환율 왜 떨어졌어?” 질의를 일·주·월 요인 분해·상담원 비교·리드 구성 분해로 응답하고 전환율 급변을 슬랙으로 즉시 알림. Redash·Superset·HubSpot·Strapi·시트 지표를 단일 뷰로 묶고 분모·산식을 표준화해 담당자별 수치 불일치 제거.</p>
+    <div class="ri">AI Eval 게이트 · 토큰 비용 최적화 · 가이드 확산</div>
+    <p>전수 자동 판정 위에 리뷰어 표본 검수를 얹은 2단 게이트로 오탐·미탐을 판정 규칙·프롬프트에 되먹여 재현율 개선. 판정 대상을 3분 이상 통화로 한정하고 동일 프롬프트·전사 재사용·배치 호출로 토큰 비용 절감. 파이프라인 구조·판정 항목·대시보드 사용법을 문서화해 운영 담당자가 직접 돌리게 하고, AX LABS 임원 코칭·코드잇 튜터링에서 같은 방법론을 외부 조직에 전수.</p>
+    <div class="ri">영업 정책 · SOP 표준화 &amp; 시장 신호</div>
+    <p>경쟁사 약관과 대조해 비교 기준을 ‘신청 접수 당일’로 확정하고 청구 기한(개통 후 24시간)·지급 조건·비공식 페이백 제외 조항을 명문화. 운영안·규정 PDF·접수 시트·랜딩 배너·상담 스크립트·공지를 한 세트로 만들어 CX 리드·운영 담당자와 같은 기준으로 반영. 사은품·신규업체 동향 27곳과 검색량·트래픽 추세를 격주 자동 수집해 슬랙·노션 허브에 축적, 프로모션 변화와 신규 경쟁사 진입을 조기 감지.</p>
+  </div>
+</div>
+
+<div class="sheetA4">
+  <div class="rs" style="margin-top:0"><h2>WORK EXPERIENCE (계속)</h2>
+    <div class="rj"><h3>트랜스코스모스코리아<small>Data Analyst</small></h3><span>2025.05 — 2026.05 · 정규직 1년</span></div>
+    <p class="rsm">콜·채팅·게시판 멀티채널 운영 데이터를 분석에서 끝내지 않고, 현장이 직접 쓰는 Streamlit 운영 인텔리전스 플랫폼으로 만들어 배포했습니다.</p>
+    <div class="ri">VOC · CSAT 위험 등급 자동 분류</div>
+    <p>TF-IDF + Logistic Regression 하이브리드 감성분류와 다중 의도분류 모델을 내재화하고, Z-Score·CRI(복합위험지수)로 브랜드별 위험 등급(정상·주의·경고·위험)을 자동 분류 — 수동 판독·사후 대응에서 선제 모니터링으로 전환.</p>
+    <div class="ri">운영 인텔리전스 플랫폼 27페이지 · 리포팅 자동화</div>
+    <p>Python·Streamlit 27페이지 플랫폼을 단독 구축해 응대율·SLA·QA·생산성을 단일 뷰로 통합. Random Forest·GBM 인입 예측, Erlang-C 인력 산정, 몬테카를로 WFM 시뮬레이션, 상담사 역량 K-Means·PCA 군집을 상시 탑재하고 CSAT 13페이지 대시보드로 이상 감지→조치 가이드→교육자료 생성을 연결.</p>
+    <div class="ri">상담 퍼널 분석 · 대량 처리 자동화</div>
+    <p>상담 4단계 퍼널(인입→상담연결→니즈확인→전환) 이탈 구간을 분해해 전환율 18%p 개선. 암호화 NPS 원장 35,000건을 msoffcrypto 인메모리 복호화·분할·병합 GUI 툴(Tkinter·EXE)로 8시간→30분(94% 절감, 발송 정확도 100%), 40개 채널 반품·교환 데이터 통합으로 1시간→1분·계산 누락 0건, 재인입률 70%→14%(응대율 97% 유지).</p>
+
+    <div class="rj"><h3>주식회사 우아한형제들<small>Operations Analyst (Settlement / Logistics)</small></h3><span>2023.04 — 2024.10 · 계약직 1년 7개월</span></div>
+    <p class="rsm">이커머스 물류·정산(배민상회)에서 SLA·채권 리스크가 커지기 전에 잡는 모니터링·리마인드 구조를 만들었습니다.</p>
+    <div class="ri">3PL SLA · 배송 지표 자동 모니터링 / 채권 리마인드</div>
+    <p>배송 지표·3PL 협력사 SLA를 자동 모니터링해 배송 지연율 15%→7%, SLA 충족률 90% 이상. 미수금·채권 자동 리마인드 프로세스로 회수율 95% 이상, 수동 메일·정리 업무 70% 단축.</p>
+    <div class="ri">재고 수불부 검증 · 셀러별 미처리 주문 자동화</div>
+    <p>특약 매입 재고 수불부 교차 검증(SQL)으로 재고 불일치율 3% 이하·월 마감 검증 시간 50% 단축. 장기 미처리 주문 셀러별 파일 자동 생성·발송(Excel VBA + Apps Script)으로 4시간→30분, 추천 영역 A/B 검증으로 전환율 평균 18% 상승.</p>
+  </div>
+
+  <div class="rs"><h2>SELECTED PROJECTS</h2>
+    <p class="rsm" style="margin-bottom:8px">상세 설명과 예시 화면은 포트폴리오 사이트에 정리했습니다.</p>
+    <div class="rk" style="grid-template-columns:minmax(0,1fr) auto">
+      <b>01 4소스 통합 콜로그 DB · AI QA</b><span>당일 3분↑ 통화 전수 판정 · MCP 조회 계층</span>
+      <b>02 정산 리드타임 데이터 파이프라인</b><span>3개월 평균 18.7일 단계별 분해 · 이상거래 일일 무인 알림</span>
+      <b>03 conversion-bot (MCP · Claude)</b><span>자연어 질의 → 요인 분해 응답 · 리포트 초안 자동 생성</span>
+      <b>04 인하우스 랜딩 3종</b><span>오퍼 랜딩 개발 · Cloudflare Pages 배포</span>
+      <b>05 파트너 영업 CRM 백오피스</b><span>멀티 DB · 외부 API 4종 연동 (SMS · V-World · Slack · OpenAI)</span>
+      <b>06 운영 인텔리전스 플랫폼</b><span>Streamlit 27페이지 · VOC 위험 등급 자동 분류</span>
+      <b>07 암호화 원장 GUI 툴</b><span>35,000건 8시간 → 30분 · 비개발자 EXE 배포</span>
+    </div></div>
+
+  <div class="rs"><h2>TEACHING &amp; COACHING</h2>
+    <div class="rj"><h3>AX LABS · 삼성전자 임원 AI 교육<small>기업 임원 AI 교육 코치 (보조강사)</small></h3><span>2026 — 현재</span></div>
+    <p>삼성전자 DX·DS 임원 대상 Claude Code·AI 에이전트·업무 자동화 실습 코칭과 현장 트러블슈팅(환경 설정·권한·프롬프트). 비개발 임원이 자기 업무 데이터로 자동화 결과물을 완성하도록 실습 과제·시나리오를 설계하고 진행을 보조.</p>
+    <div class="rj"><h3>코드잇 (Codeit) · AI 서비스 만들기 코칭<small>Python AI 서비스 제작 튜터</small></h3><span>2026.05 — 현재</span></div>
+    <p>Python·LLM API 기반 AI 서비스 구현 1:1 실무 코칭과 코드 리뷰 — 구조·예외처리·프롬프트 설계 피드백.</p>
+  </div>
+  <p class="rc" style="margin-top:18px">프로젝트 산출물 상세 — <a href="https://www.notion.so/Park-Seongjoo-261eb768d93780e3a847ff74a3bf9296">www.notion.so/Park-Seongjoo-261eb768d93780e3a847ff74a3bf9296</a></p>
+</div>
+<footer id="footer"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

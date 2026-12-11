@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<title>박성주 · AX Engineer 포트폴리오</title>
+<meta name="claude:search" content="AX 엔지니어(FDE) 개인 포트폴리오 웹사이트. 소개, 핵심 기술, 하는 일, 경력 타임라인, 대표 프로젝트 카드와 연락처가 한 페이지에 이어지고, 프로젝트마다 예시 화면이 담긴 상세 페이지와 인쇄용 이력서가 있습니다. 개발자 포트폴리오, 이력서 사이트와 비슷합니다.">
+<meta name="description" content="박성주 AX Engineer (FDE) 포트폴리오 — 4소스 통합 콜로그 DB · MCP 서버 · AI QA 전수 판정 · 파트너 영업 CRM">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2315171a%22/%3E%3Ctext x=%2230%22 y=%2246%22 font-family=%22Arial%22 font-weight=%22800%22 font-size=%2238%22 fill=%22%23fff%22 text-anchor=%22middle%22%3EP%3C/text%3E%3Ccircle cx=%2250%22 cy=%2248%22 r=%227%22 fill=%22%232f5bff%22/%3E%3C/svg%3E">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-page="home">
+<header class="nav" id="nav"></header>
+<main>
+  <section class="hero" id="hero"></section>
+
+  <section class="band" id="about"><div class="wrap">
+    <div class="head rv"><span class="pill">About me</span><h2>문제를 지표로 바꾸고, 지표를 시스템으로 만듭니다</h2></div>
+    <div class="about" id="about-body"></div></div></section>
+
+  <section class="band alt" id="skills"><div class="wrap">
+    <div class="head rv"><span class="pill">Core skills</span><h2>주로 다루는 기술</h2></div>
+    <div class="skills" id="skills-body"></div></div></section>
+
+  <section class="band" id="focus"><div class="wrap">
+    <div class="head rv"><span class="pill">What I do</span><h2>AX 엔지니어로서 하는 일</h2></div>
+    <div class="focus" id="focus-body"></div></div></section>
+
+  <section class="band dark" id="experience"><div class="wrap">
+    <div class="head rv"><span class="pill">Experience</span><h2>경력</h2></div>
+    <div class="tl" id="exp-body"></div></div></section>
+
+  <section class="band" id="teaching"><div class="wrap">
+    <div class="head rv"><span class="pill">Teaching &amp; coaching</span><h2>같은 방법론을 가르칩니다</h2></div>
+    <div class="teach" id="teach-body"></div></div></section>
+
+  <section class="band alt" id="projects"><div class="wrap">
+    <div class="head rv"><span class="pill">Projects</span><h2>대표 프로젝트</h2></div>
+    <div class="pgrid" id="proj-body"></div>
+    <div class="head rv" style="margin:clamp(56px,7vw,88px) 0 24px"><span class="pill">Stack coverage</span><h2>어떤 기술을 어디에 썼는지</h2></div>
+    <div class="rv" id="cov-body"></div>
+    <p class="note">카드와 상세 페이지의 그림은 실제 화면을 바탕으로 구조를 다시 그린 예시 화면이며, 이름·수치는 가상 데이터입니다.</p>
+  </div></section>
+
+  <section class="band dark contact" id="contact"><div class="wrap rv">
+    <span class="pill" style="border-color:#eceee9">Contact</span>
+    <h2>Let’s turn ops problems<br>into <em>systems that run.</em></h2>
+    <p>현업의 모호한 요청을 정량 지표와 운영되는 AI 시스템으로 바꾸는 일이라면 언제든 연락 주세요.</p>
+    <div class="row" id="contact-row"></div>
+    <div class="plain">010-4250-4425 · bj1093286@gmail.com</div>
+  </div></section>
+</main>
+<footer id="footer"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
