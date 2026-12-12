@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261211031540">
+<link rel="stylesheet" href="assets/style.css?v=20261212094500">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2315171a%22/%3E%3Ctext x=%2230%22 y=%2246%22 font-family=%22Arial%22 font-weight=%22800%22 font-size=%2238%22 fill=%22%23fff%22 text-anchor=%22middle%22%3EP%3C/text%3E%3Ccircle cx=%2250%22 cy=%2248%22 r=%227%22 fill=%22%232f5bff%22/%3E%3C/svg%3E">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -21,11 +21,11 @@
   <p class="rc">010-4250-4425 | <a href="mailto:bj1093286@gmail.com">bj1093286@gmail.com</a> | 서울 | <a href="https://www.linkedin.com/in/%EC%84%B1%EC%A3%BC-%EB%B0%95-108885331">linkedin.com/in/성주-박-108885331</a> | <a href="https://www.notion.so/Park-Seongjoo-261eb768d93780e3a847ff74a3bf9296">notion.so/Park-Seongjoo</a></p>
 
   <div class="rs"><h2>SUMMARY</h2>
-  <p>비개발자 조직에서 데이터 엔지니어링과 AI 시스템 배포를 단독 수행하는 AX 엔지니어입니다. 전담 개발자 없이 음성 녹취·상담원 인사·HubSpot·백메가 4개 이기종 소스를 통합한 데이터 파이프라인을 구축해 MCP 서버로 배포했고, 당일 통화 AI QA 전수 판정 시스템과 인하우스 랜딩·QA 대시보드를 직접 개발해 현장 운영에 정착시켰습니다. 모호한 비즈니스 요청을 정량 지표로 구조화하고 프로토타입 검증부터 프로덕션 통합·운영 가이드 확산까지 한 사이클을 완결합니다.</p></div>
+  <p>비개발자 조직에서 데이터 엔지니어링과 AI 시스템 배포를 단독 수행하는 AX 엔지니어입니다. 전담 개발자 없이 음성 녹취·상담원 인사·HubSpot·백메가 4개 이기종 소스를 통합한 데이터 파이프라인을 구축해 MCP 서버로 배포했고, 당일 통화 AI QA 전수 판정 시스템과 인하우스 랜딩·QA 대시보드를 직접 개발해 현장 운영에 정착시켰습니다. 지금은 법인폰을 통화·문자 수집 단말로 바꾸는 안드로이드 앱을 실기기에서 검증하며 만들고 있습니다. 모호한 비즈니스 요청을 정량 지표로 구조화하고 프로토타입 검증부터 프로덕션 통합·운영 가이드 확산까지 한 사이클을 완결합니다.</p></div>
 
   <div class="rs"><h2>TECHNICAL SKILLS</h2><div class="rk">
     <b>AI · LLM</b><span>Claude Code, MCP 서버 구축·배포, LLM API, Multi-Agent, Agent Eval, Whisper, pyannote, Prompt 설계</span>
-    <b>개발</b><span>Python, SQL, Flask, Streamlit, React, Next.js, Cloudflare Pages, Vercel, Tkinter, PyInstaller</span>
+    <b>개발</b><span>Python, SQL, Flask, Streamlit, React, Next.js, 바닐라 JS · Chart.js, Kotlin, Supabase, Cloudflare Workers, Cloudflare Pages, Vercel, Tkinter, PyInstaller</span>
     <b>자동화</b><span>GitHub Actions, Google Apps Script, Slack API, HubSpot API, Selenium, Excel VBA</span>
     <b>데이터</b><span>BigQuery, PostgreSQL, MySQL, Pandas, Redash, Superset, 다중 소스 정규화·조인 키 설계</span>
     <b>분석 · ML</b><span>TF-IDF + LR, Random Forest, GBM, K-Means, PCA, Z-Score, CRI, Erlang-C, 퍼널, A/B, SLA, QA</span></div></div>
@@ -36,11 +36,13 @@
     <div class="ri">4소스 통합 데이터 파이프라인 구축 &amp; MCP 서버 배포</div>
     <p>음성 녹취 파일·상담원 입퇴사·근속 데이터·HubSpot 딜·백메가 정산 등 4개 이기종 데이터를 수집·정규화하고 상담원·기간·리드 조인 키를 설계해 단일 콜로그 DB로 적재. 파이프라인을 MCP 서버로 패키징·배포해 Claude/LLM이 사내 콜로그·QA·정산 데이터를 도구 호출로 직접 조회·집계·진단.</p>
     <div class="ri">음성 녹취 AI QA 전수 판정 시스템 &amp; miso-qa-dashboard</div>
-    <p>whisper-large-v3-turbo 전사 + pyannote-3.1 화자분리 + Multi-Agent 후처리로 당일 3분 이상 통화를 전수 판정(필수 안내 누락·반론 대응·펜딩 사유). React 대시보드를 직접 개발해 Cloudflare Pages·Vercel에 배포, 리뷰어 전수 청취를 표본 검수·코칭 우선순위로 전환.</p>
+    <p>whisper-large-v3-turbo 전사 + pyannote-3.1 화자분리 + Multi-Agent 후처리로 당일 3분 이상 통화를 전수 판정(필수 안내 누락·반론 대응·펜딩 사유). 판정과 발화를 보는 대시보드를 바닐라 JS + Chart.js(빌드 없는 정적 페이지)로 직접 개발해 Cloudflare Pages·Vercel에 배포, 리뷰어 전수 청취를 표본 검수·코칭 우선순위로 전환. 사람 라벨 282문항 대조 일치율 82%(230/282)·판정 구분력 AUC 0.80, QA 점수 구간별 계약률 23%→90%(629콜)로 코칭 지표의 근거를 확인.</p>
     <div class="ri">인하우스 랜딩 3종 개발·배포</div>
     <p>120% 차액보상·대체 사은품·프로모션 3개 오퍼 랜딩을 외주 없이 React/Next.js로 개발해 Cloudflare Pages·Vercel에 직접 배포. 섹션 구조·반응형·CTA를 오퍼별로 최적화하고 정책 문구와 랜딩 문구를 같은 기준으로 관리.</p>
     <div class="ri">정산 리드타임 · 이상거래 운영 자동화</div>
-    <p>HubSpot API·Apps Script·SQL로 상담신청→개통→정산 3단계 리드타임을 자동 집계(최근 3개월 평균 18.7일 · 개통 11.0일 · 정산 7.7일)해 정산 지연 구간을 가시화. 이상거래 일일 탐지(등록→접수 10분 미만·접수 취소·재접수 패턴)는 GitHub Actions·Sheets·Slack으로 별도 무인 실행.</p>
+    <p>HubSpot API·Apps Script·SQL로 상담신청→개통→정산 3단계 리드타임을 자동 집계(최근 3개월 평균 18.7일 · 개통 11.0일 · 정산 7.7일)해 정산 지연 구간을 가시화. 접수 RAW·취소 사유·설치완료 판정·지급일 산정을 자동화해 원본 253행 중 250행(98.8%) 일치. 이상거래 일일 탐지(등록→접수 10분 미만·접수 취소·재접수 패턴)는 GitHub Actions·Sheets·Slack으로 별도 무인 실행하고, 빠진 날짜 자동 백필과 실행 누락 감시로 8주간 일일 실행 유지.</p>
+    <div class="ri">안드로이드 네이티브 CTI — 법인폰 통화·문자 수집 앱</div>
+    <p>법인 갤럭시폰에 설치하는 Kotlin 앱으로 통화 상태·통화기록·삼성 자동녹음·SMS/MMS를 수집해 서버로 전송. MediaStore·FileObserver 이중 감지, 부팅 자동 시작과 보정(catch-up) 스캔, Supabase Edge Function 단말 토큰 인증·서명 URL 업로드, Cloudflare Workers 관리자 화면으로 구성하고 Galaxy A16·안드로이드 16 실기기에서 스파이크 검증 완료(RCS·안드로이드 16 쿼리 제약은 문서화해 설계에 반영).</p>
     <div class="ri">자연어 운영 진단 봇 &amp; 지표 표준화</div>
     <p>conversion-bot이 “어제 전환율 왜 떨어졌어?” 질의를 일·주·월 요인 분해·상담원 비교·리드 구성 분해로 응답하고 전환율 급변을 슬랙으로 즉시 알림. Redash·Superset·HubSpot·Strapi·시트 지표를 단일 뷰로 묶고 분모·산식을 표준화해 담당자별 수치 불일치 제거.</p>
     <div class="ri">AI Eval 게이트 · 토큰 비용 최적화 · 가이드 확산</div>
@@ -75,6 +77,7 @@
       <b>05 파트너 영업 CRM 백오피스 (외주)</b><span>멀티 DB · 외부 API 4종 연동 (SMS · V-World · Slack · OpenAI)</span>
       <b>06 운영 인텔리전스 플랫폼</b><span>Streamlit 27페이지 · VOC 위험 등급 자동 분류</span>
       <b>07 암호화 원장 GUI 툴</b><span>35,000건 8시간 → 30분 · 비개발자 EXE 배포</span>
+      <b>08 안드로이드 네이티브 CTI</b><span>법인폰 통화·문자 수집 · Galaxy A16 실기기 스파이크 검증</span>
     </div></div>
 
   <div class="rs"><h2>TEACHING &amp; COACHING</h2>
@@ -86,7 +89,7 @@
   <p class="rc" style="margin-top:18px">프로젝트 산출물 상세 — <a href="https://www.notion.so/Park-Seongjoo-261eb768d93780e3a847ff74a3bf9296">www.notion.so/Park-Seongjoo-261eb768d93780e3a847ff74a3bf9296</a></p>
 </div>
 <footer id="footer"></footer>
-<script src="assets/data.js?v=20261211031540"></script>
-<script src="assets/app.js?v=20261211031540"></script>
+<script src="assets/data.js?v=20261212094500"></script>
+<script src="assets/app.js?v=20261212094500"></script>
 </body>
 </html>

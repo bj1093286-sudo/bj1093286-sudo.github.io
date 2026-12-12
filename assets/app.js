@@ -39,13 +39,13 @@ const side = (brand, items, on) => `<div class="side"><div class="brand">${brand
 const grade = g => `<span class="g ${{ 위험: "r", 경고: "y", 주의: "b", 정상: "n" }[g]}">${g}</span>`;
 
 const MOCK = {
-  qaDash: () => frame("miso-qa-dashboard.pages.dev/overview", `<div class="app">${side("miso QA", ["개요", "상담원 리스크", "통화 원문", "판정 규칙", "표본 검수", "토큰 비용"], 1)}
+  qaDash: () => frame("qa-dashboard · 리스크 개요", `<div class="app">${side("miso QA", ["개요", "상담원 리스크", "통화 원문", "판정 규칙", "표본 검수", "토큰 비용"], 1)}
     <div class="main"><h4>상담원 리스크 · 오늘 <small>당일 3분 이상 통화 전수 판정</small></h4>
     <div class="tiles"><div class="tile"><small>판정 통화</small><b>412</b></div><div class="tile"><small>필수 안내 누락</small><b>23</b><em class="dn">▲4</em></div><div class="tile"><small>표본 검수 일치</small><b>91%</b></div><div class="tile"><small>코칭 대상</small><b>6명</b></div></div>
     <table class="mt"><tr><th>상담원</th><th>통화</th><th>누락 항목</th><th>리스크</th><th>코칭 순위</th></tr>
     ${[["김O현", 38, "위약금 안내", "위험", 1], ["이O준", 29, "사은품 환수", "경고", 2], ["박O은", 41, "설치 확정 주체", "경고", 3], ["최O민", 33, "—", "주의", 4], ["정O우", 36, "—", "정상", "—"]]
       .map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${grade(r[3])}</td><td>${r[4]}</td></tr>`).join("")}</table></div></div>`),
-  transcript: () => frame("miso-qa-dashboard.pages.dev/calls/20261210-0417", `<div class="main"><h4>통화 원문 · 화자분리 <small>12월 10일 14:22 · 6분 41초 · 상담원 김O현</small></h4>
+  transcript: () => frame("qa-dashboard · 통화 원문", `<div class="main"><h4>통화 원문 · 화자분리 <small>12월 10일 14:22 · 6분 41초 · 상담원 김O현</small></h4>
     <div class="two"><div>
       <div class="bub a"><small>상담원 · 00:42</small>요금제는 월 3만 원대로 내려가시고요, 설치는 이번 주 금요일 오후로 잡아 드릴게요.</div>
       <div class="bub c"><small>고객 · 00:58</small>기존 거 해지하면 따로 돈 나가는 건 없죠?</div>
@@ -65,12 +65,12 @@ const MOCK = {
     <div><b style="font-size:12px">정합성 검증 · 오늘</b>
       ${[["시트 간 키 누락", "3건", "y"], ["산식 불일치", "1건", "r"], ["재유입 딜", "12건", "b"], ["당일 미시도 딜", "8건", "y"]]
         .map(([t, v, c]) => `<div class="chk"><span>${t}</span><span class="g ${c}">${v}</span></div>`).join("")}</div></div></div>`),
-  slackAlert: () => frame("app.slack.com · #ops-alert", `<div class="slack">${side("miso", ["# ops-alert", "# settlement", "# conversion", "# qa-coaching"], 0)}
+  slackAlert: () => frame("Slack · #ops-alert", `<div class="slack">${side("miso", ["# ops-alert", "# settlement", "# conversion", "# qa-coaching"], 0)}
     <div class="main"><div class="msg"><div class="av bot">GA</div><div><div class="nm">이상거래 탐지 봇 <small>오전 9:00 · GitHub Actions</small></div>
       <div class="att warn"><b>[일일 이상거래] 12/10 탐지 4건</b><br>· 등록→접수 10분 미만 2건 (파트너 C)<br>· 접수 취소 후 재접수 1건<br>· 동일 연락처 재접수 1건<br><span style="color:#6b7280">시트 ‘이상거래_1210’ 탭에 상세 기록</span></div></div></div>
     <div class="msg"><div class="av bot">ST</div><div><div class="nm">정산 파이프라인 <small>오전 9:05</small></div>
       <div class="att">정산 동기화 완료 · 신규 정산 38건 · 미정산 구간 ‘개통 확인 대기’ 21건</div></div></div></div></div>`),
-  slackBot: () => frame("app.slack.com · #conversion", `<div class="slack">${side("miso", ["# conversion", "# ops-alert", "# qa-coaching", "conversion-bot"], 0)}
+  slackBot: () => frame("Slack · #conversion", `<div class="slack">${side("miso", ["# conversion", "# ops-alert", "# qa-coaching", "conversion-bot"], 0)}
     <div class="main"><div class="msg"><div class="av">운</div><div><div class="nm">운영 매니저 <small>오전 10:12</small></div>@conversion-bot 어제 전환율 왜 떨어졌어?</div></div>
     <div class="msg"><div class="av bot">CB</div><div><div class="nm">conversion-bot <small>오전 10:12</small></div>
       어제 전환율은 <b>14.2%</b>로 7일 평균보다 <b class="dn">3.1%p</b> 낮습니다.
@@ -91,7 +91,7 @@ const MOCK = {
     ["대체 사은품", "원하는 사은품이 없다면<br>같은 가치로 바꿔 드려요", "사은품 품절 시 동일 금액 대체 · 환수 조건 안내"],
     ["이번 달 프로모션", "인터넷+TV 결합<br>설치 당일 혜택", "지역별 설치 가능 여부를 바로 조회합니다"]]
     .map(([b, h, p]) => `<div class="phone"><div class="lp-h"><small>${b}</small><h5>${h}</h5><p>정책 문구와 같은 기준으로 관리</p></div><div class="lp-b"><div>${p}</div><div>설치 가능 지역 확인 · V-World</div><div class="cta">상담 신청하기</div></div></div>`).join("")}</div>`,
-  crm: () => frame("partner-crm.app/leads", `<div class="app">${side("Partner CRM", ["리드", "활동", "계약", "정산", "통계", "설정"], 0)}
+  crm: () => frame("partner-crm · 리드", `<div class="app">${side("Partner CRM", ["리드", "활동", "계약", "정산", "통계", "설정"], 0)}
     <div class="main"><div class="tabs"><span class="on">전체 리드</span><span>오늘 유입</span><span>미시도</span><span>계약 대기</span></div>
     <table class="mt"><tr><th>유입 토큰</th><th>파트너</th><th>지역</th><th>단계</th><th>최근 활동</th></tr>
     ${[["t_7Kx2", "파트너 A", "서울 강서", "계약", "SMS 발송 · 10:41"], ["t_Q9m4", "파트너 C", "경기 수원", "상담", "통화 3분 12초 · 10:18"], ["t_b3Lp", "에이전트 07", "인천 부평", "리드", "랜딩 유입 · 09:55"], ["t_Zr81", "파트너 B", "서울 송파", "정산", "정산 확정 · 어제"]]
@@ -104,12 +104,12 @@ const MOCK = {
     <div class="prog"><i></i></div>
     <div class="log">[10:02:11] 메모리에서 복호화 완료 (35,000행)<br>[10:02:14] 브랜드별 분할 24개 파일<br>[10:02:19] 원본 파일 디스크 저장 없음 ✓</div>
     <div style="display:flex;gap:6px;justify-content:flex-end"><button>병합</button><button>분할 실행</button></div></div></div>`,
-  streamlit: () => frame("ops-intel.streamlit.app/voc-risk", `<div class="app">${side("운영 인텔리전스", ["VOC 위험 등급", "CSAT", "인입 예측", "WFM 시뮬레이션", "상담사 군집", "퍼널"], 0)}
+  streamlit: () => frame("ops-intel · VOC 위험 등급", `<div class="app">${side("운영 인텔리전스", ["VOC 위험 등급", "CSAT", "인입 예측", "WFM 시뮬레이션", "상담사 군집", "퍼널"], 0)}
     <div class="main"><h4>브랜드별 VOC 위험 등급 <small>Z-Score · CRI</small></h4>
     <table class="mt"><tr><th>브랜드</th><th>부정 비율</th><th>CRI</th><th>등급</th><th>조치 가이드</th></tr>
     ${[["브랜드 A", "31%", 2.8, "위험", "배송 지연 스크립트"], ["브랜드 B", "22%", 1.9, "경고", "환불 기준 재안내"], ["브랜드 C", "14%", 1.1, "주의", "모니터링"], ["브랜드 D", "8%", 0.4, "정상", "—"]]
       .map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${grade(r[3])}</td><td>${r[4]}</td></tr>`).join("")}</table></div></div>`),
-  slaSheet: () => frame("docs.google.com/spreadsheets · 3PL SLA 모니터링", `<div class="main sheet"><table class="mt"><tr><th></th><th>3PL 협력사</th><th>출고</th><th>지연</th><th>지연율</th><th>SLA</th><th>리마인드</th></tr>
+  slaSheet: () => frame("Sheets · 3PL SLA 모니터링", `<div class="main sheet"><table class="mt"><tr><th></th><th>3PL 협력사</th><th>출고</th><th>지연</th><th>지연율</th><th>SLA</th><th>리마인드</th></tr>
     ${[["2", "협력사 A", 1240, 62, "5.0%", "충족", "—"], ["3", "협력사 B", 980, 121, "12.3%", "미달", "자동 발송 09:00"], ["4", "협력사 C", 1530, 88, "5.8%", "충족", "—"], ["5", "협력사 D", 610, 54, "8.9%", "경계", "자동 발송 09:00"]]
       .map(r => `<tr class="${r[5] === "미달" ? "hl" : ""}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td></tr>`).join("")}</table></div>`),
 };
@@ -118,7 +118,7 @@ Object.assign(MOCK, {
   qaDash: () => {
     const items = ["위약금", "사은품 환수", "설치 주체", "반론 대응", "펜딩 사유"];
     const rows = [["김O현", [3, 2, 0, 1, 0]], ["이O준", [0, 3, 1, 0, 1]], ["박O은", [1, 0, 3, 1, 0]], ["최O민", [0, 1, 0, 2, 0]], ["정O우", [0, 0, 0, 0, 1]], ["한O서", [1, 1, 0, 0, 0]]];
-    return frame("miso-qa-dashboard.pages.dev", `<div class="qd">
+    return frame("qa-dashboard", `<div class="qd">
     <div class="qd-top"><b>miso QA</b><span class="on">리스크 히트맵</span><span>통화 원문</span><span>표본 검수</span><span>토큰 비용</span><em>12월 10일 · 3분↑ 412건</em></div>
     <div class="qd-body"><div class="qd-kpi">
       <div><small>필수 안내 누락</small><b>23</b><i class="dn">+4 vs 어제</i></div>
@@ -130,7 +130,7 @@ Object.assign(MOCK, {
   },
   transcript: () => {
     const segs = [[0, 6, "a"], [6, 11, "c"], [11, 19, "a"], [19, 22, "c"], [22, 31, "a", 1], [31, 36, "c"], [36, 52, "a"], [52, 58, "c"], [58, 72, "a"], [72, 78, "c"], [78, 100, "a"]];
-    return frame("miso-qa-dashboard.pages.dev/calls/20261210-0417", `<div class="main"><h4>통화 원문 · 화자분리 <small>14:22 · 6분 41초 · 상담원 김O현</small></h4>
+    return frame("qa-dashboard · 통화 원문", `<div class="main"><h4>통화 원문 · 화자분리 <small>14:22 · 6분 41초 · 상담원 김O현</small></h4>
     <div class="wave">${segs.map(([a, b, s, f]) => `<i class="${s}${f ? " f" : ""}" style="left:${a}%;width:${b - a}%"></i>`).join("")}<span class="ph" style="left:24%"></span></div>
     <div class="wl"><span><i class="a"></i>상담원</span><span><i class="c"></i>고객</span><span><i class="f"></i>누락 의심 구간</span></div>
     <div class="two"><div>
@@ -143,7 +143,7 @@ Object.assign(MOCK, {
         .map(([t, c, v]) => `<div class="chk"><span>${t}</span><span class="g ${c}">${v}</span></div>`).join("")}
       <div class="att" style="margin-top:8px;font-size:11.5px"><b>Multi-Agent 보정</b><br>위약금 질문에 금액·조건 안내가 없어 ‘누락’으로 판정</div></div></div></div>`);
   },
-  leadtime: () => frame("lookerstudio.google.com · 정산 리드타임 리포트", `<div class="lt">
+  leadtime: () => frame("Looker Studio · 정산 리드타임 리포트", `<div class="lt">
     <div class="lt-h"><div><b>정산 리드타임 리포트</b><small>HubSpot · 백메가 · 시트 조인 · 최근 3개월</small></div><span class="lt-f">기간: 9/10 – 12/10 ▾</span><span class="lt-f">파트너: 전체 ▾</span></div>
     <div class="steps"><div><small>상담신청</small><b>1,284</b></div><i><b>11.0일</b>개통까지</i><div><small>개통</small><b>903</b></div><i><b>7.7일</b>정산까지</i><div class="end"><small>정산 완료</small><b>846</b></div></div>
     <div class="lt-g"><div><b style="font-size:12px">주차별 평균 리드타임 (일)</b>
@@ -167,7 +167,7 @@ Object.assign(MOCK, {
 
 <span class="tw">●</span> 전환율 14.2%(-3.1%p). 리드 구성 -1.7p, 당일 미시도 -1.0p,
   상담원 편차 -0.4p. 리포트 초안을 #conversion-report에 올릴까요?</div></div>`,
-  crm: () => frame("partner-crm.app/pipeline", `<div class="kb-top"><b>Partner CRM</b>${["리드", "활동", "계약", "정산", "통계", "설정"].map((t, i) => `<span class="${i ? "" : "on"}">${t}</span>`).join("")}<input value="🔍 전화·토큰·파트너 검색" readonly></div>
+  crm: () => frame("partner-crm · 파이프라인", `<div class="kb-top"><b>Partner CRM</b>${["리드", "활동", "계약", "정산", "통계", "설정"].map((t, i) => `<span class="${i ? "" : "on"}">${t}</span>`).join("")}<input value="🔍 전화·토큰·파트너 검색" readonly></div>
     <div class="kb">${[["리드", "#94a3b8", [["t_b3Lp", "에이전트 07", "인천 부평", "랜딩 유입 · 09:55"], ["t_M2qa", "파트너 A", "서울 마포", "SMS 열람 · 09:31"]]],
       ["상담", "#f59e0b", [["t_Q9m4", "파트너 C", "경기 수원", "통화 3분 12초 · 10:18"]]],
       ["계약", "#3b82f6", [["t_7Kx2", "파트너 A", "서울 강서", "SMS 발송 · 10:41"], ["t_Hp0e", "파트너 B", "부산 해운대", "서류 확인 · 어제"]]],
@@ -178,12 +178,12 @@ Object.assign(MOCK, {
     <div class="phone"><div class="lp-h"><small>120% 차액보상</small><h5>다른 곳보다 비싸면<br>차액의 120%를 돌려드려요</h5><p>신청 접수 당일 기준</p></div><div class="lp-b"><div>보상 기준: 신청 접수 당일 · 개통 후 24시간 내 청구</div><div class="cta">상담 신청하기</div></div></div>
     <div class="phone p2"><div class="p2-h"><span>대체 사은품</span><h5>원하는 사은품이 없어도<br>같은 가치로 바꿔 드려요</h5></div><div class="p2-g">${["무선청소기", "에어프라이어", "상품권", "공기청정기"].map(t => `<div><i></i>${t}</div>`).join("")}</div><div class="lp-b"><div class="cta" style="background:#ff6b3d">사은품 고르기</div></div></div>
     <div class="phone p3"><div class="p3-h"><small>12월 프로모션</small><h5>인터넷 + TV<br>설치 당일 혜택</h5><div class="p3-c">D-20</div></div><div class="lp-b"><div>📍 설치 가능 지역 조회 · V-World</div><div>주소를 입력하면 바로 확인합니다</div><div class="cta" style="background:#0f172a">우리 집 조회하기</div></div></div></div>`,
-  streamlit: () => frame("ops-intel.streamlit.app", `<div class="st"><div class="st-s"><b>운영 인텔리전스</b><small>페이지</small>${["VOC 위험 등급", "CSAT", "인입 예측", "WFM 시뮬레이션", "상담사 군집"].map((t, i) => `<span class="${i ? "" : "on"}">${t}</span>`).join("")}
+  streamlit: () => frame("ops-intel", `<div class="st"><div class="st-s"><b>운영 인텔리전스</b><small>페이지</small>${["VOC 위험 등급", "CSAT", "인입 예측", "WFM 시뮬레이션", "상담사 군집"].map((t, i) => `<span class="${i ? "" : "on"}">${t}</span>`).join("")}
       <small>임계치 (Z-Score)</small><div class="sl"><i style="left:62%"></i></div><small>채널</small><div class="ms"><em>콜 ✕</em><em>채팅 ✕</em><em>게시판 ✕</em></div></div>
     <div class="st-m"><h5>🚨 브랜드별 VOC 위험 등급</h5><p>TF-IDF + LR 감성분류 · CRI 복합위험지수</p>
       <div class="st-k">${[["위험 브랜드", "2", "+1"], ["부정 비율", "18.4%", "+3.2%"], ["CSAT", "4.21", "-0.08"]].map(([a, b, c]) => `<div><small>${a}</small><b>${b}</b><i class="dn">${c[0] === "+" ? "↑" : "↓"} ${c}</i></div>`).join("")}</div>
       <div class="st-b">${[["A", 2.8], ["B", 1.9], ["C", 1.1], ["D", 0.4], ["E", 0.9], ["F", 2.2]].map(([n, v]) => `<div><i style="height:${v / 3 * 100}%;background:${v > 2 ? "#ff4b4b" : v > 1.5 ? "#ffa421" : "#83c9ff"}"></i><span>${n}</span></div>`).join("")}</div></div></div>`),
-  slaSheet: () => frame("docs.google.com/spreadsheets · 3PL SLA 모니터링", `<div class="gs"><div class="gs-t"><b>3PL SLA 모니터링</b><span>파일 수정 보기 삽입 서식 데이터 도구 확장 프로그램</span></div>
+  slaSheet: () => frame("Sheets · 3PL SLA 모니터링", `<div class="gs"><div class="gs-t"><b>3PL SLA 모니터링</b><span>파일 수정 보기 삽입 서식 데이터 도구 확장 프로그램</span></div>
     <div class="gs-f"><span>fx</span>=IF(E3&gt;10%,"미달",IF(E3&gt;8%,"경계","충족"))</div>
     <table class="gs-g"><tr><th></th>${"ABCDEFG".split("").map(c => `<th>${c}</th>`).join("")}</tr>
     <tr><th>1</th><td>협력사</td><td>출고</td><td>지연</td><td>지연율</td><td>SLA</td><td>리마인드</td><td>담당</td></tr>
@@ -198,8 +198,8 @@ const CAP = {
 };
 
 Object.assign(MOCK, {
-  deploy: () => frame("dash.cloudflare.com · Workers & Pages · offer-landing", `<div class="cf">
-    <div class="cf-h"><b>offer-landing</b><span class="cf-ok">● Production</span><span>offer-landing.pages.dev</span></div>
+  deploy: () => frame("Cloudflare Pages · offer-landing", `<div class="cf">
+    <div class="cf-h"><b>offer-landing</b><span>offer-landing · Production</span></div>
     <div class="cf-tabs"><span class="on">Deployments</span><span>Metrics</span><span>Custom domains</span><span>Settings</span></div>
     ${[["main", "차액보상 청구 기한 문구 정책 기준으로 수정", "a41f9c2", "2분 전", "Production"], ["main", "대체 사은품 카드 품절 상태 표시", "7c03be1", "어제", "Production"], ["promo-12", "12월 프로모션 D-day 배너 · CTA A안", "e92d4a0", "2일 전", "Preview"], ["main", "모바일 섹션 간격 · 폰트 크기 조정", "1b8e7f3", "3일 전", "Production"]]
       .map(([br, m, h, t, env]) => `<div class="cf-r"><span class="cf-s">✓</span><div><b>${m}</b><small><code>${br}</code> · ${h} · ${t}</small></div><span class="cf-e ${env === "Preview" ? "pv" : ""}">${env}</span></div>`).join("")}</div>`),
@@ -210,6 +210,24 @@ Object.assign(MOCK, {
       ${[["NHN Cloud SMS", "고객 안내 문자"], ["V-World", "지역 조회"], ["Slack", "실시간 알림봇"], ["OpenAI API", "정책 · 조회 챗봇"]].map(([a, b]) => `<div class="api-n ex"><b>${a}</b><span>${b}</span></div>`).join("")}</div></div>`,
 });
 CAP.deploy = "Cloudflare Pages 배포 이력"; CAP.crmApi = "CRM 백오피스 · 내부 DB와 외부 API 연동 구조";
+
+/* ---------- 08 안드로이드 CTI 앱 ---------- */
+Object.assign(MOCK, {
+  ctiStatus: () => frame("cti-admin · 단말 현황", `<div class="app">${side("CTI", ["단말 현황", "수집 로그", "통화기록", "문자", "설정"], 0)}
+    <div class="main"><h4>단말 현황 · 오늘 <small>법인폰 수집 상태</small></h4>
+    <div class="tiles"><div class="tile"><small>수집 단말</small><b>1</b></div><div class="tile"><small>오늘 녹음</small><b>24</b></div><div class="tile"><small>문자</small><b>138</b></div><div class="tile"><small>마지막 수신</small><b>2분 전</b></div></div>
+    <table class="mt"><tr><th>단말</th><th>상태</th><th>마지막 통화 수집</th><th>녹음</th><th>문자</th><th>배터리</th></tr>
+    <tr><td>Galaxy A16 · 단말1</td><td><span class="g n">수집 중</span></td><td>14:02</td><td>24</td><td>138</td><td>78%</td></tr>
+    <tr><td>Galaxy A16 · 단말2</td><td><span class="g y">설정 대기</span></td><td>—</td><td>0</td><td>0</td><td>—</td></tr></table>
+    <div class="att" style="margin-top:10px;font-size:11.5px"><b>보정 스캔</b><br>부팅 직후 서비스가 뜨기까지의 공백 사이에 시작된 통화도, 서비스 시작 시 녹음 폴더와 통화기록을 훑어 채웁니다.</div></div></div>`),
+  ctiFlow: () => `<div class="api"><div class="api-col"><small>단말 (Kotlin)</small>
+      ${[["통화 상태", "통화 중 · 벨울림 · 종료"], ["통화기록", "방향 · 시각 · 통화시간"], ["삼성 자동녹음", "MediaStore + FileObserver"], ["SMS / MMS", "본문 텍스트만"]].map(([a, b]) => `<div class="api-n in"><b>${a}</b><span>${b}</span></div>`).join("")}</div>
+    <div class="api-mid"><div class="api-core"><b>Supabase ingest</b><span>단말 토큰 검증 → 서명 URL 발급</span><em>Edge Function</em></div></div>
+    <div class="api-col"><small>저장 · 확인</small>
+      ${[["Google 드라이브", "통화녹취 폴더"], ["PostgreSQL", "통화기록 · 문자"], ["관리자 화면", "Cloudflare Workers"]].map(([a, b]) => `<div class="api-n ex"><b>${a}</b><span>${b}</span></div>`).join("")}</div></div>`,
+});
+CAP.ctiStatus = "CTI 관리자 화면 · 단말별 수집 현황";
+CAP.ctiFlow = "단말 → Supabase ingest → 드라이브·관리자 화면 구조";
 
 /* ---------- hero picture ---------- */
 const heroSvg = () => {
