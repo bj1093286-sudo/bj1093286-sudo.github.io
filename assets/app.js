@@ -229,6 +229,27 @@ Object.assign(MOCK, {
 CAP.ctiStatus = "CTI 관리자 화면 · 단말별 수집 현황";
 CAP.ctiFlow = "단말 → Supabase ingest → 드라이브·관리자 화면 구조";
 
+/* ---------- 10 오운완 코치 · 11 QueryDash ---------- */
+Object.assign(MOCK, {
+  oowoanChat: () => `<div class="term"><div class="term-b"><i></i><i></i><i></i><span>claude — oowoan-coach</span></div><div class="term-x">
+<span class="tg">&gt;</span> 오늘 벤치 80kg 4세트 8회, 인클라인덤벨 20 3x12 했어
+
+<span class="tb">●</span> oowoan-coach<span class="tm"> · </span>log_workout<span class="tm">(text: "벤치 80 4x8, 인클라인덤벨 20 3x12")</span>
+  <span class="tm">⎿ 2종목 · 볼륨 3,640kg · 벤치 추정 1RM 101kg · PR</span>
+<span class="tb">●</span> oowoan-coach<span class="tm"> · </span>get_insight<span class="tm">(type: "balance")</span>
+  <span class="tm">⎿ 가슴 비중 높음 · 등 운동 주 1회</span>
+
+<span class="tw">●</span> 벤치 PR을 갱신했어요. 이번 주는 등 운동을 한 번 더 넣어 균형을 맞춰 볼까요?</div></div>`,
+  queryDash: () => frame("querydash · 쿼리 편집기", `<div class="app">${side("QueryDash", ["쿼리", "대시보드", "알림", "데이터소스"], 0)}
+    <div class="main"><h4>일별 가입자 <small>PostgreSQL · 읽기 전용</small></h4>
+    <div class="att" style="font-family:monospace;font-size:11.5px">SELECT date_trunc('day', created_at) AS day, count(*) AS signups<br>FROM users WHERE created_at &gt;= {{ from }} GROUP BY 1 ORDER BY 1</div>
+    <table class="mt" style="margin-top:10px"><tr><th>day</th><th>signups</th></tr>
+    <tr><td>12-08</td><td>41</td></tr><tr><td>12-09</td><td>58</td></tr><tr><td>12-10</td><td>47</td></tr></table>
+    <div class="att" style="margin-top:10px;font-size:11.5px"><b>알림</b> · signups &lt; 30 이면 확인 · 60분마다 검사</div></div></div>`),
+});
+CAP.oowoanChat = "오운완 코치 · 자연어 기록과 MCP Tool 호출";
+CAP.queryDash = "QueryDash · 쿼리 편집기와 결과 (예시 화면)";
+
 /* ---------- hero picture ---------- */
 const heroSvg = () => {
   const src = [["녹취 파일", "Whisper · pyannote"], ["상담원 인사", "입퇴사 · 근속"], ["HubSpot 딜", "리드 · 딜 단계"], ["백메가 정산", "파트너 시트"]];
