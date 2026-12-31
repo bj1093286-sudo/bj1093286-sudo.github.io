@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261231150000">
+<link rel="stylesheet" href="assets/style.css?v=20261231153000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2315171a%22/%3E%3Ctext x=%2230%22 y=%2246%22 font-family=%22Arial%22 font-weight=%22800%22 font-size=%2238%22 fill=%22%23fff%22 text-anchor=%22middle%22%3EP%3C/text%3E%3Ccircle cx=%2250%22 cy=%2248%22 r=%227%22 fill=%22%232f5bff%22/%3E%3C/svg%3E">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -43,7 +43,7 @@
     <div class="ri">정산 리드타임 · 이상거래 운영 자동화</div>
     <p>HubSpot API·Apps Script·SQL로 상담신청→개통→정산 3단계 리드타임을 자동 집계(최근 3개월 평균 18.7일 · 개통 11.0일 · 정산 7.7일)해 정산 지연 구간을 가시화. 접수 RAW·취소 사유·설치완료 판정·지급일 산정을 자동화해 원본 253행 중 250행(98.8%) 일치. 이상거래 일일 탐지(등록→접수 10분 미만·접수 취소·재접수 패턴)는 GitHub Actions·Sheets·Slack으로 별도 무인 실행하고, 빠진 날짜 자동 백필과 실행 누락 감시로 8주간 일일 실행 유지.</p>
     <div class="ri">안드로이드 네이티브 CTI — 법인폰 통화·문자 수집 앱</div>
-    <p>법인 갤럭시폰에 설치하는 Kotlin 앱으로 통화 상태·통화기록·삼성 자동녹음·SMS/MMS를 수집해 서버로 전송. MediaStore·FileObserver 이중 감지, 부팅 자동 시작과 보정(catch-up) 스캔, Supabase Edge Function 단말 토큰 인증·서명 URL 업로드, Cloudflare Workers 관리자 화면으로 구성하고 Galaxy A16·안드로이드 16 실기기에서 스파이크 검증 완료(RCS·안드로이드 16 쿼리 제약은 문서화해 설계에 반영).</p>
+    <p>법인 갤럭시폰에 설치하는 Kotlin 앱으로 통화 상태·통화기록·삼성 자동녹음·SMS/MMS를 수집해 서버로 전송하고, 실시간 현황 관리자 웹에서 상담원별 발신·수신·통화시간을 자동 집계·5분 이상 신호가 끊긴 단말을 자동 표시. MediaStore·FileObserver 이중 감지, 부팅 자동 시작과 보정(catch-up) 스캔, Supabase Edge Function 단말 토큰 인증·서명 URL 업로드, Cloudflare Workers 관리자 화면으로 구성하고 Galaxy A16·안드로이드 16 실기기에서 스파이크 검증 완료(RCS·안드로이드 16 쿼리 제약은 문서화해 설계에 반영). 운영 2주 기준 연결 통화의 약 98% 녹취 저장, 통화 종료 후 서버 반영 중앙값 20초 이내.</p>
     <div class="ri">자연어 운영 진단 봇 &amp; 지표 표준화</div>
     <p>conversion-bot이 “어제 전환율 왜 떨어졌어?” 질의를 일·주·월 요인 분해·상담원 비교·리드 구성 분해로 응답하고 전환율 급변을 슬랙으로 즉시 알림. Redash·Superset·HubSpot·Strapi·시트 지표를 단일 뷰로 묶고 분모·산식을 표준화해 담당자별 수치 불일치 제거.</p>
     <div class="ri">AI Eval 게이트 · 토큰 비용 최적화 · 가이드 확산</div>
@@ -85,9 +85,9 @@
       <b>05 파트너 영업 CRM 백오피스 (외주)</b><span>멀티 DB · 외부 API 4종 연동 (SMS · V-World · Slack · OpenAI)</span>
       <b>06 운영 인텔리전스 플랫폼</b><span>Streamlit 27페이지 · VOC 위험 등급 자동 분류</span>
       <b>07 암호화 원장 GUI 툴</b><span>35,000건 8시간 → 30분 · 비개발자 EXE 배포</span>
-      <b>08 안드로이드 네이티브 CTI</b><span>법인폰 통화·문자 수집 · Galaxy A16 실기기 스파이크 검증</span>
+      <b>08 안드로이드 네이티브 CTI</b><span>법인폰 통화·문자·녹취 자동 수집 · 녹취 저장 약 98% · 서버 반영 중앙값 20초</span>
       <b>09 배민상회 3PL SLA</b><span>배송 지연율 15%→7% · 채권 회수율 95%↑</span>
-      <b>10 모바일 오가닉 전환 플로우 화면설계 · 프로토타입</b><span>진입 배너 · 다단계 화면설계서 · 휴대폰 보기용 프로토타입</span>
+      <b>10 모바일 오가닉 전환 플로우 화면설계 · 프로토타입</b><span>진입 배너 → 신청 완료 플로우 · 상태별 스펙·QA 케이스 · 클릭형 프로토타입</span>
     </div></div>
 
   <div class="rs"><h2>TEACHING &amp; COACHING</h2>
@@ -99,7 +99,7 @@
   <p class="rc" style="margin-top:18px">프로젝트 산출물 상세 — <a href="https://www.notion.so/Park-Seongjoo-261eb768d93780e3a847ff74a3bf9296">www.notion.so/Park-Seongjoo-261eb768d93780e3a847ff74a3bf9296</a></p>
 </div>
 <footer id="footer"></footer>
-<script src="assets/data.js?v=20261231150000"></script>
-<script src="assets/app.js?v=20261231150000"></script>
+<script src="assets/data.js?v=20261231153000"></script>
+<script src="assets/app.js?v=20261231153000"></script>
 </body>
 </html>

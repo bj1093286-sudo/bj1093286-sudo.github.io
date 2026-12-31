@@ -297,8 +297,9 @@ const heroSvg = () => {
   <style>.flowl{animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-26}}@media(prefers-reduced-motion:reduce){.flowl{animation:none}}</style></svg>`;
 };
 
+const shotImg = s => `<img src="${s.src}" alt="${s.alt || s.cap}" width="3200" height="1800" loading="lazy" decoding="async">`;
 const projCard = p => `<a class="pcard rv" href="project.html#${p.id}">
-  <div class="shot">${["landing", "organicProto", "mcpTools", "gui", "slackAlert", "crmApi"].includes(p.mocks[0]) ? `<div style="transform:scale(.72);transform-origin:top center">${MOCK[p.mocks[0]]()}</div>` : MOCK[p.mocks[0]]()}</div>
+  <div class="shot${p.shots && p.shots.length ? " pic" : ""}">${p.shots && p.shots.length ? shotImg(p.shots[0]) : (["landing", "organicProto", "mcpTools", "gui", "slackAlert", "crmApi"].includes(p.mocks[0]) ? `<div style="transform:scale(.72);transform-origin:top center">${MOCK[p.mocks[0]]()}</div>` : MOCK[p.mocks[0]]())}</div>
   <div class="body"><div class="meta"><span><b>${p.no}</b> · ${p.org}</span><span>${p.period}</span></div>
   <h3>${p.title}</h3><p>${p.sub}</p>
   <div class="kp">${p.kpis.map(k => `<span><b>${k[0]}</b>${k[1]}</span>`).join("")}</div></div></a>`;
@@ -338,6 +339,11 @@ if (page === "project") {
     const secs = ["핵심 요약", "배경과 문제 정의", "문제 해결 방안", "파이프라인", "성과 측정", "기대 효과"];
     let fig = 0;
     const figs = ms => ms.map(m => `<figure>${MOCK[m]()}<figcaption><b>Figure ${++fig}.</b> ${CAP[m]}</figcaption></figure>`).join("");
+    const shotFigs = ss => ss.map(s => `<figure class="mfig"><a href="${s.src}" target="_blank" rel="noopener" title="원본 크기로 보기">${shotImg(s)}</a><figcaption><b>Figure ${++fig}.</b> ${s.cap}</figcaption></figure>`).join("");
+    const projectFigs = (p, from) => {
+      const end = from === 0 ? 1 : undefined;
+      return p.shots && p.shots.length ? shotFigs(p.shots.slice(from, end)) : figs(p.mocks.slice(from, end));
+    };
     $("#proj").innerHTML = `<div class="phero"><div class="wrap">
       <div class="crumb"><a href="index.html#projects">← 프로젝트</a><span class="org">${p.org}</span></div>
       <span class="no">${p.no}</span><h1>${p.title}</h1><p class="sub">${p.sub}</p>
@@ -348,13 +354,13 @@ if (page === "project") {
     <article>
       <section class="blk" id="s1"><div class="bh"><span class="n">01</span><div><h2>핵심 요약</h2><small>한 줄 정의 · 핵심 가치</small></div></div>
         <p class="define">${p.define}</p><div class="vals">${p.values.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("")}</div>
-        ${figs(p.mocks.slice(0, 1))}</section>
+        ${projectFigs(p, 0)}</section>
       <section class="blk" id="s2"><div class="bh"><span class="n">02</span><div><h2>배경과 문제 정의</h2><small>추진 배경 · Pain Points</small></div></div>
         <div class="lbl">추진 배경</div><ul class="bul">${p.bg.map(b => `<li>${b}</li>`).join("")}</ul>
         <div class="lbl">AS-IS → TO-BE</div><table class="stack"><thead><tr><th>항목</th><th>AS-IS</th><th>TO-BE</th></tr></thead><tbody>${p.pains.map(r => `<tr><td><b>${r[0]}</b></td><td class="as">${r[1]}</td><td class="tb">${r[2]}</td></tr>`).join("")}</tbody></table></section>
       <section class="blk" id="s3"><div class="bh"><span class="n">03</span><div><h2>문제 해결 방안</h2><small>적용 지점 · 구현 방식</small></div></div>
         <div class="pts">${p.points.map(([t, x]) => `<div class="pt"><b>${t}</b><div>${x}</div></div>`).join("")}</div>
-        ${figs(p.mocks.slice(1))}</section>
+        ${projectFigs(p, 1)}</section>
       <section class="blk" id="s4"><div class="bh"><span class="n">04</span><div><h2>파이프라인</h2><small>처리 흐름 · 기술 스택</small></div></div>
         <div class="flow">${p.pipeline.map(s => `<span>${s}</span>`).join("<i>→</i>")}</div>
         <div class="lbl">기술 스택</div><div class="chips">${p.tags.map(t => `<span class="chip">${t}</span>`).join("")}</div></section>
@@ -363,7 +369,7 @@ if (page === "project") {
         <p class="note">수치는 집계값·비율·소요 시간 기준입니다. 고객 원천 데이터·개인정보·회사 기밀 수치는 싣지 않았습니다.</p></section>
       <section class="blk" id="s6"><div class="bh"><span class="n">06</span><div><h2>기대 효과</h2><small>운영에서 달라진 점</small></div></div>
         <p class="impact">${p.impact}</p>
-        <p class="note">그림은 실제 화면을 바탕으로 구조를 다시 그린 예시 화면이며, 이름·수치는 가상 데이터입니다.</p>
+        <p class="note">그림은 실제 화면을 바탕으로 구조를 다시 그린 예시 화면 또는 가상 데이터로 재구성한 화면 설계 시안이며, 이름·수치는 가상 데이터입니다.</p>
         <div class="pnav"><a href="#${prev.id}"><small>← 이전 프로젝트</small><div>${prev.no} ${prev.title}</div></a><a href="#${next.id}"><small>다음 프로젝트 →</small><div>${next.no} ${next.title}</div></a></div></section>
     </article></div>`;
     document.querySelectorAll(".toc a[data-s]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); $("#" + a.dataset.s).scrollIntoView({ behavior: "smooth" }); }));
