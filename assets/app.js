@@ -229,7 +229,26 @@ Object.assign(MOCK, {
 CAP.ctiStatus = "CTI 관리자 화면 · 단말별 수집 현황";
 CAP.ctiFlow = "단말 → Supabase ingest → 드라이브·관리자 화면 구조";
 
-/* ---------- 10 오운완 코치 · 11 QueryDash ---------- */
+/* ---------- 10 모바일 오가닉 전환 플로우 화면설계 · 프로토타입 ---------- */
+Object.assign(MOCK, {
+  organicProto: () => `<div class="lps ofs">
+    <div class="phone"><div class="lp-h"><small>진입 배너</small><h5>지금 필요한 혜택만<br>첫 화면에 바로</h5><p>모바일 오가닉 전환 플로우</p></div><div class="lp-b"><div>1분이면 내 조건 확인</div><div>단계별 안내로 이어짐</div><div class="cta">내 조건 확인하기</div></div></div>
+    <div class="phone"><div class="lp-h" style="background:linear-gradient(160deg,#111827,#334155)"><small>실행 로드맵</small><h5>조건 확인부터<br>신청까지 한 번에</h5><p>01 → 02 → 03</p></div><div class="lp-b"><div>01 내 조건 확인</div><div>02 상품 비교·선택</div><div class="cta">03 신청 완료</div></div></div>
+    <div class="phone"><div class="lp-h" style="background:linear-gradient(160deg,#0f766e,#14b8a6)"><small>다단계 화면설계</small><h5>화면마다 무엇을<br>보여 줄지 정리</h5><p>화면설계서 · 상태 · 분기</p></div><div class="lp-b"><div>Step 1 · 조건 입력</div><div>Step 2 · 결과 확인</div><div class="cta">Step 3 · 신청 완료</div></div></div></div>`,
+  organicFlow: () => `<div class="api"><div class="api-col"><small>설계 흐름</small>
+      <div class="api-n in"><b>진입 배너</b><span>전환 이유를 첫 화면에</span></div>
+      <div class="api-n in"><b>실행 로드맵</b><span>단계별 안내</span></div>
+      <div class="api-n in"><b>다단계 화면설계서</b><span>화면 · 상태 · 분기</span></div></div>
+    <div class="api-mid"><div class="api-core"><b>Figma + Claude 듀엣</b><span>화면설계 · 프로토타입</span><em>단독 설계</em></div></div>
+    <div class="api-col"><small>산출물</small>
+      <div class="api-n ex"><b>화면설계서</b><span>단계별 화면 정리</span></div>
+      <div class="api-n ex"><b>모바일 프레임 다수</b><span>휴대폰 보기용 프로토타입</span></div>
+      <div class="api-n ex"><b>개발 인계 대기</b><span>설계 산출물 단계</span></div></div></div>`,
+});
+CAP.organicProto = "모바일 오가닉 전환 플로우 · 진입 배너·실행 로드맵·다단계 화면 (예시 화면)";
+CAP.organicFlow = "화면설계 → 프로토타입 설계 흐름 (예시 화면)";
+
+/* ---------- 11 오운완 코치 · 12 QueryDash ---------- */
 Object.assign(MOCK, {
   oowoanChat: () => `<div class="term"><div class="term-b"><i></i><i></i><i></i><span>claude — oowoan-coach</span></div><div class="term-x">
 <span class="tg">&gt;</span> 오늘 벤치 80kg 4세트 8회, 인클라인덤벨 20 3x12 했어
@@ -279,7 +298,7 @@ const heroSvg = () => {
 };
 
 const projCard = p => `<a class="pcard rv" href="project.html#${p.id}">
-  <div class="shot">${["landing", "mcpTools", "gui", "slackAlert", "crmApi"].includes(p.mocks[0]) ? `<div style="transform:scale(.72);transform-origin:top center">${MOCK[p.mocks[0]]()}</div>` : MOCK[p.mocks[0]]()}</div>
+  <div class="shot">${["landing", "organicProto", "mcpTools", "gui", "slackAlert", "crmApi"].includes(p.mocks[0]) ? `<div style="transform:scale(.72);transform-origin:top center">${MOCK[p.mocks[0]]()}</div>` : MOCK[p.mocks[0]]()}</div>
   <div class="body"><div class="meta"><span><b>${p.no}</b> · ${p.org}</span><span>${p.period}</span></div>
   <h3>${p.title}</h3><p>${p.sub}</p>
   <div class="kp">${p.kpis.map(k => `<span><b>${k[0]}</b>${k[1]}</span>`).join("")}</div></div></a>`;
@@ -288,6 +307,7 @@ const projCard = p => `<a class="pcard rv" href="project.html#${p.id}">
 if (page === "home") {
   $("#hero").innerHTML = `<div class="wrap"><div>
     <div class="who"><img class="av-s" src="assets/img/profile.jpg" alt="" width="34" height="34"><b>${P.name}</b><span>${P.title}</span><span>${P.city}</span></div>
+    <p class="tagline">${P.tagline}</p>
     <h1>${P.headline[0]}<br><mark>${P.headline[1]}</mark>${P.headline[2]}</h1>
     <p class="lede">${P.lede}</p>
     <div class="row"><a class="btn solid" href="#projects">프로젝트 보기 ${arrow.replace("<svg", '<svg width="16" height="16"')}</a><a class="btn" href="resume.html">이력서</a><a class="btn" href="mailto:${P.email}" aria-label="이메일">${ico.mail}</a></div>

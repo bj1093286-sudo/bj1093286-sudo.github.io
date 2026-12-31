@@ -1,6 +1,6 @@
 # bj1093286-sudo.github.io
 
-박성주 · AX Engineer (FDE) 포트폴리오 사이트.
+박성주 · Biz Ops · Product & AX Builder 포트폴리오 사이트.
 
 - `index.html` 메인 (About · Skills · What I do · Experience · Teaching · Projects · Contact)
 - `project.html#<id>` 프로젝트 상세 (6단 구성 + 예시 화면)
